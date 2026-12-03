@@ -203,7 +203,8 @@ function renderReviews(){
 }
 function exportReviewsPdf(){
  if(!reviews.length){toast('لا توجد تدوينات لتصديرها بعد.');return;}
- const content=reviews.map(r=>'<article><h2>'+esc(r.title)+'</h2><p class="date">'+esc(reviewDateLabel(r.review_date))+'</p><div class="note">'+esc(r.content||'').replace(/\\n/g,'<br>')+'</div></article>').join('');
+ const content=reviews.map(r=>'<article><h2>'+esc(r.title)+'</h2><p class="date">'+esc(reviewDateLabel(r.review_date))+'</p><div class="note">'+esc(r.content||'').replace(/
+/g,'<br>')+'</div></article>').join('');
  const w=window.open('','_blank');if(!w){toast('اسمح بالنوافذ المنبثقة لتصدير PDF.');return;}
  w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>مراجعاتي - Mahami</title><style>body{font-family:Arial,sans-serif;color:#20211f;padding:32px;line-height:1.9}h1{font-size:26px;margin:0}h2{font-size:19px;margin:24px 0 4px}.subtitle,.date{color:#777;font-size:12px}.note{white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #ddd;padding:8px 0 24px}article{break-inside:avoid;margin-bottom:24px}@media print{body{padding:12mm}}</style><h1>دفتر المراجعات</h1><p class="subtitle">Mahami · '+reviews.length+' تدوينة · '+today()+'</p>'+content+'<script>window.onload=()=>window.print()<\\/script></html>');
  w.document.close();
