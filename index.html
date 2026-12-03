@@ -94,24 +94,13 @@
   <script type="module">
 (async function () {
   const message = document.getElementById('auth-msg');
-  const loadSupabase = (url) => new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = url;
-    script.onload = () => window.supabase ? resolve() : reject(new Error('Supabase library loaded without its client'));
-    script.onerror = () => reject(new Error('Could not load ' + url));
-    document.head.appendChild(script);
-  });
   try {
-    try {
-      await loadSupabase('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
-    } catch (firstError) {
-      await loadSupabase('https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js');
-    }
-    await import('./js/app.js?v=20261203c');
+    await import('./js/app.js?v=20261203d');
   } catch (error) {
     console.error('Mahami startup failed:', error);
     if (message) {
-      message.textContent = 'تعذر تحميل مكوّن تسجيل الدخول. تحقق من اتصال الإنترنت ثم أعد المحاولة. (' + (error.message || 'خطأ تحميل') + ')';
+      const detail = error && (error.stack || error.message) ? (error.stack || error.message) : String(error);
+      message.textContent = 'تعذر تشغيل التطبيق: ' + detail;
       message.style.color = '#b42318';
     }
   }
