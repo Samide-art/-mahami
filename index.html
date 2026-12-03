@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261202a">
+  <link rel="stylesheet" href="css/style.css?v=20261203b">
   <style>
 .language-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:#f6f6f4}.language-screen[hidden]{display:none!important}.language-card{width:min(100%,460px);padding:38px;background:#fff;border:1px solid #e8e8e2;border-radius:24px;text-align:center;box-shadow:0 18px 60px #1616160a}.language-mark{width:54px;height:54px;margin:0 auto 14px;border-radius:17px;background:#191a18;color:#fff;display:grid;place-items:center;font-size:27px;font-weight:700}.language-kicker{font-size:10px;letter-spacing:2px;color:#888}.language-card h1{font-size:25px;margin:12px 0 8px}.language-card>p:not(.language-kicker){color:#888;font-size:14px}.language-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.language-option{padding:19px 12px;border:1px solid #e6e6e0;border-radius:15px;background:#fff;color:#222;display:grid;gap:7px}.language-option:hover{border-color:#6868cf;background:#f8f8ff}.language-option strong{font-size:18px}.language-option span{font-size:11px;color:#888}@media(max-width:480px){.language-card{padding:28px 20px}.language-options{grid-template-columns:1fr}}
   </style>
@@ -73,6 +73,24 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script>
+(function(){
+ function initLanguageChoice(){
+  var screen=document.getElementById('language-screen'),auth=document.getElementById('auth'),saved=null;
+  try{saved=localStorage.getItem('mahami-language');}catch(e){}
+  if(!saved){screen.hidden=false;auth.hidden=true;}
+  document.querySelectorAll('[data-language-choice]').forEach(function(btn){
+   btn.addEventListener('click',function(){
+    var lang=btn.getAttribute('data-language-choice');
+    try{localStorage.setItem('mahami-language',lang);}catch(e){}
+    document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+    screen.hidden=true;auth.hidden=false;
+   });
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLanguageChoice);else initLanguageChoice();
+})();
+</script>
   <script type="module">
 (async function () {
   const message = document.getElementById('auth-msg');
@@ -89,7 +107,7 @@
     } catch (firstError) {
       await loadSupabase('https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js');
     }
-    await import('./js/app.js?v=20261202a');
+    await import('./js/app.js?v=20261203b');
   } catch (error) {
     console.error('Mahami startup failed:', error);
     if (message) {
